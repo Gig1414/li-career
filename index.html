@@ -442,6 +442,7 @@
   <script>
     const STORAGE_KEY = 'li_career_published_jobs';
     const countryLandmarks = {
+      albania: { label: 'Tirana, Albania — Skanderbeg Square', url: 'https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?auto=format&fit=crop&w=1600&q=80' },
       france: { label: 'Paris, France — Eiffel Tower', url: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1600&q=80' },
       'united kingdom': { label: 'London, UK — Tower Bridge', url: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1600&q=80' },
       'united states': { label: 'New York, USA — Manhattan', url: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1600&q=80' },
@@ -454,7 +455,8 @@
       canada: { label: 'Toronto, Canada — CN Tower', url: 'https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=1600&q=80' },
       malaysia: { label: 'Kuala Lumpur, Malaysia — Petronas Towers', url: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1600&q=80' },
       germany: { label: 'Berlin, Germany — Brandenburg Gate', url: 'https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=1600&q=80' },
-      egypt: { label: 'Giza, Egypt — Pyramids', url: 'https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1600&q=80' }
+      egypt: { label: 'Giza, Egypt — Pyramids', url: 'https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1600&q=80' },
+      'new zealand': { label: 'Auckland, New Zealand — Sky Tower', url: 'https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=1600&q=80' }
     };
 
     function showSection(id) {
@@ -484,6 +486,56 @@
       } catch {
         return [];
       }
+    }
+
+    function applyBackground(url, label) {
+      const img = new Image();
+      img.onload = () => {
+        document.body.style.backgroundImage = `url("${url}")`;
+        document.getElementById('landmark-caption').textContent = `Background: ${label}`;
+      };
+      img.onerror = () => {
+        document.getElementById('landmark-caption').textContent = `Background: ${label}`;
+      };
+      img.src = url;
+    }
+
+    async function fetchCountryLandmark(country) {
+      const endpoint = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(country + ' landmark OR architecture OR skyline')}&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=1600&format=json&origin=*`;
+      const res = await fetch(endpoint);
+      const data = await res.json();
+      const pages = Object.values(data?.query?.pages || {});
+      const match = pages.find(p => {
+        const u = p?.imageinfo?.[0]?.thumburl || p?.imageinfo?.[0]?.url || '';
+        return /\.(jpe?g|png|webp)$/i.test(u) && !/flag|map|coat_of_arms/i.test(u);
+      });
+      if (!match) return null;
+      return {
+        label: `${country} — ${match.title.replace(/^File:/i, '').replace(/\.[^.]+$/, '').replace(/_/g, ' ')}`,
+        url: match.imageinfo[0].thumburl || match.imageinfo[0].url
+      };
+    }
+
+    async function updateCountryBackground(country) {
+      const key = country.trim().toLowerCase();
+      const captionEl = document.getElementById('landmark-caption');
+
+      if (countryLandmarks[key]) {
+        applyBackground(countryLandmarks[key].url, countryLandmarks[key].label);
+        return;
+      }
+
+      captionEl.textContent = `Loading landmark for ${country}...`;
+      try {
+        const found = await fetchCountryLandmark(country);
+        if (found) {
+          applyBackground(found.url, found.label);
+          return;
+        }
+      } catch {
+        // Fall through to caption update
+      }
+      captionEl.textContent = `Background: Global View (${country})`;
     }
 
     document.getElementById('get-started-btn').addEventListener('click', () => showSection('signin-page'));
@@ -546,20 +598,15 @@
 
     document.getElementById('search-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const query = document.getElementById('search-query').value.trim();
+      const rawQuery = document.getElementById('search-query').value.trim();
+      const query = rawQuery.replace(/engan/gi, 'engine');
       const country = document.getElementById('search-country').value.trim();
       const extras = Array.from(document.querySelectorAll('.extra-term-input'))
         .map(el => el.value.trim())
         .filter(Boolean)
         .join(' ');
 
-      const key = country.toLowerCase();
-      if (countryLandmarks[key]) {
-        document.body.style.backgroundImage = `url('${countryLandmarks[key].url}')`;
-        document.getElementById('landmark-caption').textContent = `Background: ${countryLandmarks[key].label}`;
-      } else {
-        document.getElementById('landmark-caption').textContent = `Background: Global View (${country})`;
-      }
+      await updateCountryBackground(country);
 
       const searchTerms = `${query} jobs in ${country} ${extras}`.trim();
       const resultsArea = document.getElementById('results-area');
@@ -567,6 +614,7 @@
       resultsArea.classList.remove('hidden');
       resultsList.innerHTML = '<div class="result-item">Loading job listings...</div>';
 
+      const key = country.toLowerCase();
       const publishedMatches = getPublishedJobs().filter(j =>
         `${j.title} ${j.company} ${j.country}`.toLowerCase().includes(query.toLowerCase()) ||
         j.country.toLowerCase().includes(key)

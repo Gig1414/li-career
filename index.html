@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="LI Career — Search global jobs and talent by role and country with live Google Search links and optional job alerts." />
+  <meta name="description" content="LI Career — Search global jobs, publish openings, and explore roles by country." />
   <title>LI Career — Global Jobs & Talent</title>
   <style>
     :root {
-      --primary: #2563eb; /* Default Male Blue */
+      --primary: #2563eb;
       --primary-hover: #1d4ed8;
-      --bg-overlay: rgba(15, 23, 42, 0.62);
-      --card-bg: rgba(255, 255, 255, 0.94);
+      --bg-overlay: rgba(15, 23, 42, 0.35);
+      --card-bg: rgba(255, 255, 255, 0.22);
+      --surface-soft: rgba(255, 255, 255, 0.34);
+      --border-soft: rgba(255, 255, 255, 0.45);
     }
 
     body.theme-female {
-      --primary: #ec4899; /* Female Pink */
+      --primary: #ec4899;
       --primary-hover: #db2777;
     }
 
     body.theme-male {
-      --primary: #2563eb; /* Male Blue */
+      --primary: #2563eb;
       --primary-hover: #1d4ed8;
     }
 
@@ -32,7 +34,7 @@
 
     body {
       min-height: 100vh;
-      color: #0f172a;
+      color: #ffffff;
       background-color: #0f172a;
       background-size: cover;
       background-position: center;
@@ -58,15 +60,18 @@
       width: 100%;
       max-width: 520px;
       background: var(--card-bg);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-soft);
       border-radius: 18px;
       padding: 36px 32px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
       text-align: center;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
     }
 
     .search-card {
-      max-width: 820px;
+      max-width: 840px;
       text-align: left;
     }
 
@@ -74,7 +79,7 @@
       font-size: 2rem;
       font-weight: 800;
       letter-spacing: 2px;
-      color: var(--primary);
+      color: #ffffff;
       margin-bottom: 10px;
     }
 
@@ -85,7 +90,7 @@
     }
 
     p.subtitle {
-      color: #475569;
+      color: rgba(255, 255, 255, 0.92);
       margin-bottom: 24px;
       font-size: 1rem;
     }
@@ -110,8 +115,8 @@
     }
 
     .btn-outline {
-      background: transparent;
-      color: var(--primary);
+      background: rgba(15, 23, 42, 0.35);
+      color: #ffffff;
       border: 2px solid var(--primary);
       width: auto;
       padding: 8px 16px;
@@ -133,21 +138,24 @@
       font-size: 0.9rem;
       font-weight: 600;
       margin-bottom: 6px;
-      color: #334155;
+      color: #ffffff;
     }
 
     input[type="text"],
     input[type="email"] {
       width: 100%;
       padding: 11px 14px;
-      border: 1.5px solid #cbd5e1;
+      border: 1.5px solid var(--border-soft);
       border-radius: 10px;
       font-size: 0.95rem;
       outline: none;
+      background: rgba(255, 255, 255, 0.85);
+      color: #0f172a;
     }
 
     input:focus {
       border-color: var(--primary);
+      background: #ffffff;
     }
 
     .gender-selector {
@@ -158,25 +166,25 @@
     }
 
     .gender-option {
-      border: 2px solid #cbd5e1;
+      border: 2px solid var(--border-soft);
+      background: rgba(15, 23, 42, 0.3);
       border-radius: 10px;
-      padding: 10px;
+      padding: 11px;
       text-align: center;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
+      color: #ffffff;
       transition: all 0.2s ease;
     }
 
     .gender-option.active-male {
       border-color: #2563eb;
-      background: rgba(37, 99, 235, 0.1);
-      color: #1d4ed8;
+      background: rgba(37, 99, 235, 0.85);
     }
 
     .gender-option.active-female {
       border-color: #ec4899;
-      background: rgba(236, 72, 153, 0.1);
-      color: #db2777;
+      background: rgba(236, 72, 153, 0.85);
     }
 
     .checkbox-row {
@@ -201,7 +209,7 @@
       gap: 10px;
       margin-bottom: 20px;
       padding-bottom: 14px;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .mode-tabs {
@@ -212,9 +220,10 @@
 
     .tab-btn {
       flex: 1;
-      padding: 10px;
-      border: 2px solid #e2e8f0;
-      background: #f8fafc;
+      padding: 11px;
+      border: 2px solid var(--border-soft);
+      background: rgba(15, 23, 42, 0.35);
+      color: #ffffff;
       border-radius: 10px;
       font-weight: 600;
       cursor: pointer;
@@ -253,65 +262,64 @@
     .results-area {
       margin-top: 20px;
       padding-top: 16px;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--border-soft);
     }
 
-    .result-item {
-      background: #f8fafc;
+    .job-card,
+    .result-item,
+    .publish-box {
+      background: var(--surface-soft);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-soft);
       border-left: 4px solid var(--primary);
       padding: 14px 16px;
-      border-radius: 8px;
+      border-radius: 10px;
       margin-bottom: 12px;
+      color: #0f172a;
+      text-shadow: none;
     }
 
+    .job-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .job-meta {
+      font-size: 0.86rem;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+
+    .job-card a,
     .result-item a {
-      color: var(--primary);
+      color: var(--primary-hover);
       font-weight: 700;
       text-decoration: none;
     }
 
     .badge {
       display: inline-block;
-      font-size: 0.78rem;
-      padding: 4px 10px;
+      font-size: 0.8rem;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(37, 99, 235, 0.12);
-      color: var(--primary);
+      background: rgba(15, 23, 42, 0.55);
+      color: #ffffff;
       font-weight: 600;
-      margin-top: 6px;
-    }
-
-    body.theme-female .badge {
-      background: rgba(236, 72, 153, 0.12);
-    }
-
-    .public-overview {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid #e2e8f0;
-      color: #475569;
-      font-size: 0.88rem;
-      line-height: 1.5;
     }
   </style>
 </head>
 <body class="theme-male" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80');">
   <div class="overlay">
 
-    <!-- 1. WELCOME PAGE (Before Sign In) -->
+    <!-- 1. WELCOME PAGE -->
     <section id="welcome-page" class="card">
       <div class="brand">LI CAREER</div>
       <h1>WELCOME TO LI,<br />ENJOY SEARCHING JOBS</h1>
-      <p class="subtitle">
-        Discover global career opportunities or connect with top employees worldwide.
-      </p>
+      <p class="subtitle">Discover global career opportunities or publish openings worldwide.</p>
       <button class="btn" onclick="showSection('signin-page')">Get Started / Sign In</button>
-      <div class="public-overview">
-        <strong>Global Job & Talent Finder:</strong> Search roles and professionals across countries with customizable alerts and gender-based themes.
-      </div>
     </section>
 
-    <!-- 2. SIGN-IN PAGE (Email + Gender Theme + Job Alert Option) -->
+    <!-- 2. SIGN-IN PAGE -->
     <section id="signin-page" class="card hidden">
       <div class="brand">LI CAREER</div>
       <h1>Sign In</h1>
@@ -324,14 +332,10 @@
         </div>
 
         <div class="form-group">
-          <label>Select Theme Preference</label>
+          <label>Theme</label>
           <div class="gender-selector">
-            <div id="opt-male" class="gender-option active-male" onclick="setGender('male')">
-              Male (Blue)
-            </div>
-            <div id="opt-female" class="gender-option" onclick="setGender('female')">
-              Female (Pink)
-            </div>
+            <div id="opt-male" class="gender-option active-male" onclick="setGender('male')">Male</div>
+            <div id="opt-female" class="gender-option" onclick="setGender('female')">Female</div>
           </div>
         </div>
 
@@ -351,51 +355,91 @@
       </form>
     </section>
 
-    <!-- 3. SEARCH PAGE (Jobs & Employees + Country Landmark Background + Extra Filters) -->
+    <!-- 3. SEARCH & PUBLISH PAGE -->
     <section id="search-page" class="card search-card hidden">
       <div class="top-bar">
         <div>
           <span class="brand" style="font-size:1.4rem;">LI</span>
-          <span id="user-greeting" style="margin-left:10px; font-weight:600; color:#334155;"></span>
+          <span id="user-greeting" style="margin-left:10px; font-weight:600;"></span>
         </div>
         <button class="btn btn-outline" onclick="signOut()">Sign Out</button>
       </div>
 
       <div class="mode-tabs">
         <button id="tab-jobs" class="tab-btn active" onclick="setMode('jobs')">Search Jobs</button>
-        <button id="tab-employees" class="tab-btn" onclick="setMode('employees')">Search Employees</button>
+        <button id="tab-publish" class="tab-btn" onclick="setMode('publish')">Publish Job</button>
       </div>
 
-      <form onsubmit="handleSearch(event)" class="search-row">
-        <input type="text" id="search-query" placeholder="Job title (e.g., Software Engineer)" required />
-        <input type="text" id="search-country" list="countries" placeholder="Country (e.g., France, Japan, Uganda)" required />
-        <div class="search-actions">
-          <button type="button" class="btn btn-outline" onclick="addExtraTerm()" title="Add keyword or filter">+</button>
-          <button type="submit" class="btn">Search</button>
+      <!-- Search View -->
+      <div id="search-view">
+        <form onsubmit="handleSearch(event)" class="search-row">
+          <input type="text" id="search-query" placeholder="Job title (e.g., Software Engineer)" required />
+          <input type="text" id="search-country" list="countries" placeholder="Country (e.g., France, Japan, Uganda)" required />
+          <div class="search-actions">
+            <button type="button" class="btn btn-outline" onclick="addExtraTerm()" title="Add keyword">+</button>
+            <button type="submit" class="btn">Search</button>
+          </div>
+          <div id="extra-terms" style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px;"></div>
+        </form>
+
+        <datalist id="countries">
+          <option value="Afghanistan"><option value="Albania"><option value="Algeria"><option value="Andorra"><option value="Angola"><option value="Antigua and Barbuda"><option value="Argentina"><option value="Armenia"><option value="Australia"><option value="Austria"><option value="Azerbaijan">
+          <option value="Bahamas"><option value="Bahrain"><option value="Bangladesh"><option value="Barbados"><option value="Belarus"><option value="Belgium"><option value="Belize"><option value="Benin"><option value="Bhutan"><option value="Bolivia"><option value="Bosnia and Herzegovina"><option value="Botswana"><option value="Brazil"><option value="Brunei"><option value="Bulgaria"><option value="Burkina Faso"><option value="Burundi">
+          <option value="Cabo Verde"><option value="Cambodia"><option value="Cameroon"><option value="Canada"><option value="Central African Republic"><option value="Chad"><option value="Chile"><option value="China"><option value="Colombia"><option value="Comoros"><option value="Congo (Congo-Brazzaville)"><option value="Costa Rica"><option value="Côte d'Ivoire"><option value="Croatia"><option value="Cuba"><option value="Cyprus"><option value="Czechia">
+          <option value="Democratic Republic of the Congo"><option value="Denmark"><option value="Djibouti"><option value="Dominica"><option value="Dominican Republic">
+          <option value="Ecuador"><option value="Egypt"><option value="El Salvador"><option value="Equatorial Guinea"><option value="Eritrea"><option value="Estonia"><option value="Eswatini"><option value="Ethiopia">
+          <option value="Fiji"><option value="Finland"><option value="France">
+          <option value="Gabon"><option value="Gambia"><option value="Georgia"><option value="Germany"><option value="Ghana"><option value="Greece"><option value="Grenada"><option value="Guatemala"><option value="Guinea"><option value="Guinea-Bissau"><option value="Guyana">
+          <option value="Haiti"><option value="Honduras"><option value="Hungary">
+          <option value="Iceland"><option value="India"><option value="Indonesia"><option value="Iran"><option value="Iraq"><option value="Ireland"><option value="Israel"><option value="Italy">
+          <option value="Jamaica"><option value="Japan"><option value="Jordan">
+          <option value="Kazakhstan"><option value="Kenya"><option value="Kiribati"><option value="Kuwait"><option value="Kyrgyzstan">
+          <option value="Laos"><option value="Latvia"><option value="Lebanon"><option value="Lesotho"><option value="Liberia"><option value="Libya"><option value="Liechtenstein"><option value="Lithuania"><option value="Luxembourg">
+          <option value="Madagascar"><option value="Malawi"><option value="Malaysia"><option value="Maldives"><option value="Mali"><option value="Malta"><option value="Marshall Islands"><option value="Mauritania"><option value="Mauritius"><option value="Mexico"><option value="Micronesia"><option value="Moldova"><option value="Monaco"><option value="Mongolia"><option value="Montenegro"><option value="Morocco"><option value="Mozambique"><option value="Myanmar">
+          <option value="Namibia"><option value="Nauru"><option value="Nepal"><option value="Netherlands"><option value="New Zealand"><option value="Nicaragua"><option value="Niger"><option value="Nigeria"><option value="North Korea"><option value="North Macedonia"><option value="Norway">
+          <option value="Oman">
+          <option value="Pakistan"><option value="Palau"><option value="Palestine State"><option value="Panama"><option value="Papua New Guinea"><option value="Paraguay"><option value="Peru"><option value="Philippines"><option value="Poland"><option value="Portugal">
+          <option value="Qatar">
+          <option value="Romania"><option value="Russia"><option value="Rwanda">
+          <option value="Saint Kitts and Nevis"><option value="Saint Lucia"><option value="Saint Vincent and the Grenadines"><option value="Samoa"><option value="San Marino"><option value="Sao Tome and Principe"><option value="Saudi Arabia"><option value="Senegal"><option value="Serbia"><option value="Seychelles"><option value="Sierra Leone"><option value="Singapore"><option value="Slovakia"><option value="Slovenia"><option value="Solomon Islands"><option value="Somalia"><option value="South Africa"><option value="South Korea"><option value="South Sudan"><option value="Spain"><option value="Sri Lanka"><option value="Sudan"><option value="Suriname"><option value="Sweden"><option value="Switzerland"><option value="Syria">
+          <option value="Tajikistan"><option value="Tanzania"><option value="Thailand"><option value="Timor-Leste"><option value="Togo"><option value="Tonga"><option value="Trinidad and Tobago"><option value="Tunisia"><option value="Turkey"><option value="Turkmenistan"><option value="Tuvalu">
+          <option value="Uganda"><option value="Ukraine"><option value="United Arab Emirates"><option value="United Kingdom"><option value="United States"><option value="Uruguay"><option value="Uzbekistan">
+          <option value="Vanuatu"><option value="Venezuela"><option value="Vietnam">
+          <option value="Yemen">
+          <option value="Zambia"><option value="Zimbabwe">
+        </datalist>
+
+        <div id="landmark-caption" class="badge">Background: Global Financial District</div>
+
+        <div id="results-area" class="results-area hidden">
+          <h3 id="results-heading" style="margin-bottom: 12px;">Job Listings</h3>
+          <div id="results-list"></div>
         </div>
-        <div id="extra-terms" style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px;"></div>
-      </form>
+      </div>
 
-      <datalist id="countries">
-        <option value="France">
-        <option value="United Kingdom">
-        <option value="United States">
-        <option value="Japan">
-        <option value="UAE">
-        <option value="Denmark">
-        <option value="Switzerland">
-        <option value="Uganda">
-        <option value="Canada">
-        <option value="Malaysia">
-        <option value="Germany">
-        <option value="Egypt">
-      </datalist>
-
-      <div id="landmark-caption" class="badge">Background: Global Financial District</div>
-
-      <div id="results-area" class="results-area hidden">
-        <h3 id="results-heading" style="margin-bottom: 12px;">Search Results</h3>
-        <div id="results-list"></div>
+      <!-- Publish Job View -->
+      <div id="publish-view" class="publish-box hidden">
+        <h3 style="margin-bottom: 12px;">Publish a Job</h3>
+        <form onsubmit="handlePublishJob(event)">
+          <div class="form-group">
+            <label for="pub-title" style="color:#0f172a;">Job Title</label>
+            <input type="text" id="pub-title" placeholder="e.g., SOC Analyst" required />
+          </div>
+          <div class="form-group">
+            <label for="pub-company" style="color:#0f172a;">Company</label>
+            <input type="text" id="pub-company" placeholder="e.g., LI Partner Studio" required />
+          </div>
+          <div class="form-group">
+            <label for="pub-country" style="color:#0f172a;">Country / Location</label>
+            <input type="text" id="pub-country" placeholder="e.g., France or Remote" required />
+          </div>
+          <div class="form-group">
+            <label for="pub-link" style="color:#0f172a;">Apply Link (optional)</label>
+            <input type="text" id="pub-link" placeholder="https://example.com/apply" />
+          </div>
+          <button type="submit" class="btn">Publish Job</button>
+        </form>
+        <div id="publish-status" style="margin-top: 10px; font-weight: 600;"></div>
       </div>
     </section>
 
@@ -403,57 +447,22 @@
 
   <script>
     let currentGender = 'male';
-    let currentMode = 'jobs';
+    const STORAGE_KEY = 'li_career_published_jobs';
 
     const countryLandmarks = {
-      france: {
-        label: 'Paris, France — Eiffel Tower',
-        url: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1600&q=80'
-      },
-      'united kingdom': {
-        label: 'London, UK — Tower Bridge & Skyline',
-        url: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1600&q=80'
-      },
-      'united states': {
-        label: 'New York, USA — Manhattan Skyline',
-        url: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1600&q=80'
-      },
-      japan: {
-        label: 'Tokyo, Japan — Mount Fuji & Cityscape',
-        url: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1600&q=80'
-      },
-      uae: {
-        label: 'Dubai, UAE — Burj Khalifa',
-        url: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=80'
-      },
-      denmark: {
-        label: 'Copenhagen, Denmark — Nyhavn',
-        url: 'https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1600&q=80'
-      },
-      switzerland: {
-        label: 'Switzerland — Swiss Alps',
-        url: 'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1600&q=80'
-      },
-      uganda: {
-        label: 'Kampala, Uganda — City Skyline',
-        url: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=1600&q=80'
-      },
-      canada: {
-        label: 'Toronto, Canada — CN Tower',
-        url: 'https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=1600&q=80'
-      },
-      malaysia: {
-        label: 'Kuala Lumpur, Malaysia — Petronas Towers',
-        url: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1600&q=80'
-      },
-      germany: {
-        label: 'Berlin, Germany — Brandenburg Gate',
-        url: 'https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=1600&q=80'
-      },
-      egypt: {
-        label: 'Giza, Egypt — Great Pyramids',
-        url: 'https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1600&q=80'
-      }
+      france: { label: 'Paris, France — Eiffel Tower', url: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1600&q=80' },
+      'united kingdom': { label: 'London, UK — Tower Bridge', url: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1600&q=80' },
+      'united states': { label: 'New York, USA — Manhattan', url: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1600&q=80' },
+      japan: { label: 'Tokyo, Japan — Cityscape', url: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1600&q=80' },
+      uae: { label: 'Dubai, UAE — Burj Khalifa', url: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=80' },
+      'united arab emirates': { label: 'Dubai, UAE — Burj Khalifa', url: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=80' },
+      denmark: { label: 'Copenhagen, Denmark — Nyhavn', url: 'https://images.unsplash.com/photo-1513622470522-26c3c8a854bc?auto=format&fit=crop&w=1600&q=80' },
+      switzerland: { label: 'Switzerland — Alps', url: 'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1600&q=80' },
+      uganda: { label: 'Kampala, Uganda — Skyline', url: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=1600&q=80' },
+      canada: { label: 'Toronto, Canada — CN Tower', url: 'https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=1600&q=80' },
+      malaysia: { label: 'Kuala Lumpur, Malaysia — Petronas Towers', url: 'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1600&q=80' },
+      germany: { label: 'Berlin, Germany — Brandenburg Gate', url: 'https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=1600&q=80' },
+      egypt: { label: 'Giza, Egypt — Pyramids', url: 'https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1600&q=80' }
     };
 
     function showSection(id) {
@@ -466,11 +475,8 @@
     function setGender(gender) {
       currentGender = gender;
       document.body.className = gender === 'female' ? 'theme-female' : 'theme-male';
-
-      const optMale = document.getElementById('opt-male');
-      const optFemale = document.getElementById('opt-female');
-      optMale.className = 'gender-option' + (gender === 'male' ? ' active-male' : '');
-      optFemale.className = 'gender-option' + (gender === 'female' ? ' active-female' : '');
+      document.getElementById('opt-male').className = 'gender-option' + (gender === 'male' ? ' active-male' : '');
+      document.getElementById('opt-female').className = 'gender-option' + (gender === 'female' ? ' active-female' : '');
     }
 
     function toggleAlertInput() {
@@ -483,11 +489,8 @@
       const email = document.getElementById('user-email').value;
       const wantAlert = document.getElementById('want-alert').checked;
       const alertJob = document.getElementById('alert-job-title').value.trim();
-
       let greeting = `Signed in as ${email}`;
-      if (wantAlert && alertJob) {
-        greeting += ` • Alerts ON for "${alertJob}"`;
-      }
+      if (wantAlert && alertJob) greeting += ` • Alerts: ${alertJob}`;
       document.getElementById('user-greeting').textContent = greeting;
       showSection('search-page');
     }
@@ -497,13 +500,11 @@
     }
 
     function setMode(mode) {
-      currentMode = mode;
-      document.getElementById('tab-jobs').classList.toggle('active', mode === 'jobs');
-      document.getElementById('tab-employees').classList.toggle('active', mode === 'employees');
-      document.getElementById('search-query').placeholder =
-        mode === 'jobs'
-          ? 'Job title (e.g., Software Engineer)'
-          : 'Employee skill/role (e.g., UX Designer)';
+      const isJobs = mode === 'jobs';
+      document.getElementById('tab-jobs').classList.toggle('active', isJobs);
+      document.getElementById('tab-publish').classList.toggle('active', !isJobs);
+      document.getElementById('search-view').classList.toggle('hidden', !isJobs);
+      document.getElementById('publish-view').classList.toggle('hidden', isJobs);
     }
 
     function addExtraTerm() {
@@ -513,14 +514,13 @@
       const input = document.createElement('input');
       input.type = 'text';
       input.className = 'extra-term-input';
-      input.placeholder = 'Extra keyword (e.g., remote, senior, SQL)';
-      input.style.maxWidth = '240px';
+      input.placeholder = 'Extra keyword (e.g., remote, senior)';
+      input.style.maxWidth = '220px';
 
       const removeBtn = document.createElement('button');
       removeBtn.type = 'button';
       removeBtn.className = 'btn btn-outline';
       removeBtn.textContent = '×';
-      removeBtn.title = 'Remove filter';
       removeBtn.onclick = () => wrap.remove();
 
       wrap.appendChild(input);
@@ -528,12 +528,39 @@
       document.getElementById('extra-terms').appendChild(wrap);
     }
 
-    function handleSearch(e) {
+    function getPublishedJobs() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function handlePublishJob(e) {
+      e.preventDefault();
+      const jobs = getPublishedJobs();
+      jobs.unshift({
+        title: document.getElementById('pub-title').value.trim(),
+        company: document.getElementById('pub-company').value.trim(),
+        country: document.getElementById('pub-country').value.trim(),
+        url: document.getElementById('pub-link').value.trim() || '#',
+        source: 'Published on LI'
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(jobs));
+      e.target.reset();
+      document.getElementById('publish-status').textContent = 'Job published. Switch to Search Jobs to see it in the list.';
+    }
+
+    async function handleSearch(e) {
       e.preventDefault();
       const query = document.getElementById('search-query').value.trim();
       const country = document.getElementById('search-country').value.trim();
-      const key = country.toLowerCase();
+      const extras = Array.from(document.querySelectorAll('.extra-term-input'))
+        .map(el => el.value.trim())
+        .filter(Boolean)
+        .join(' ');
 
+      const key = country.toLowerCase();
       if (countryLandmarks[key]) {
         document.body.style.backgroundImage = `url('${countryLandmarks[key].url}')`;
         document.getElementById('landmark-caption').textContent = `Background: ${countryLandmarks[key].label}`;
@@ -541,46 +568,21 @@
         document.getElementById('landmark-caption').textContent = `Background: Global View (${country})`;
       }
 
-      const extras = Array.from(document.querySelectorAll('.extra-term-input'))
-        .map(el => el.value.trim())
-        .filter(Boolean)
-        .join(' ');
-
-      const baseTerms = currentMode === 'jobs'
-        ? `${query} jobs in ${country}`
-        : `${query} professionals LinkedIn OR resume in ${country}`;
-      const searchTerms = `${baseTerms} ${extras}`.trim();
-
-      const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(searchTerms)}`;
-      const googleJobsUrl = `https://www.google.com/search?q=${encodeURIComponent(query + ' ' + country + (extras ? ' ' + extras : ''))}&ibp=htl;jobs`;
-
-      document.getElementById('results-heading').textContent =
-        currentMode === 'jobs'
-          ? `Google Job Results for "${searchTerms}"`
-          : `Google Candidate Results for "${searchTerms}"`;
-
+      const searchTerms = `${query} jobs in ${country} ${extras}`.trim();
+      const resultsArea = document.getElementById('results-area');
       const resultsList = document.getElementById('results-list');
-      resultsList.innerHTML = `
-        <div class="result-item">
-          <a href="${googleJobsUrl}" target="_blank" rel="noopener noreferrer">
-            Open Live Google ${currentMode === 'jobs' ? 'Jobs Board' : 'Search'} for ${searchTerms} ↗
-          </a>
-          <p style="font-size:0.9rem; color:#475569; margin-top:4px;">
-            Searches directly across global listings via Google.
-          </p>
-        </div>
-        <div class="result-item">
-          <a href="${googleUrl}" target="_blank" rel="noopener noreferrer">
-            View Full Google Web Results: "${searchTerms}" ↗
-          </a>
-          <p style="font-size:0.9rem; color:#475569; margin-top:4px;">
-            Includes company career pages, recruitment portals, and public profiles.
-          </p>
-        </div>
-      `;
+      resultsArea.classList.remove('hidden');
+      resultsList.innerHTML = '<div class="result-item">Loading job listings...</div>';
 
-      document.getElementById('results-area').classList.remove('hidden');
-    }
-  </script>
-</body>
-</html>
+      const publishedMatches = getPublishedJobs().filter(j =>
+        `${j.title} ${j.company} ${j.country}`.toLowerCase().includes(query.toLowerCase()) ||
+        j.country.toLowerCase().includes(key)
+      );
+
+      let apiJobs = [];
+      try {
+        const res = await fetch(`https://remotive.com/api/remote-jobs?search=${encodeURIComponent(query)}`);
+        const data = await res.json();
+        apiJobs = (data.jobs || []).slice(0, 8).map(j => ({
+          title: j.title,
+          company

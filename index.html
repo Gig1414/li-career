@@ -9,12 +9,12 @@
     :root {
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
-      --bg-overlay: rgba(15, 23, 42, 0.38);
-      --card-bg: rgba(255, 255, 255, 0.18);
-      --surface-soft: rgba(255, 255, 255, 0.94);
+      --bg-overlay: rgba(15, 23, 42, 0.22);
+      --card-bg: rgba(15, 23, 42, 0.28);
+      --surface-soft: rgba(255, 255, 255, 0.58);
       --border-soft: rgba(255, 255, 255, 0.42);
       --ink-dark: #0f172a;
-      --ink-muted: #475569;
+      --ink-muted: #334155;
     }
 
     body.theme-female { --primary: #ec4899; --primary-hover: #db2777; }
@@ -61,7 +61,10 @@
 
     .search-card { max-width: 920px; text-align: left; }
     html[dir="rtl"] .search-card,
-    html[dir="rtl"] .form-group { text-align: right; }
+    html[dir="rtl"] .form-group,
+    html[dir="rtl"] .job-card,
+    html[dir="rtl"] .apply-drawer,
+    html[dir="rtl"] .candidates-box { text-align: right; }
 
     .brand { font-size: 2rem; font-weight: 800; letter-spacing: 2px; color: #ffffff; margin-bottom: 10px; }
     h1 { font-size: 1.85rem; line-height: 1.25; margin-bottom: 12px; }
@@ -87,10 +90,10 @@
 
     input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"], textarea, select {
       width: 100%; padding: 10px 13px; border: 1.5px solid var(--border-soft); border-radius: 10px;
-      font-size: 0.95rem; outline: none; background: rgba(255, 255, 255, 0.96); color: var(--ink-dark);
+      font-size: 0.95rem; outline: none; background: rgba(255, 255, 255, 0.82); color: var(--ink-dark);
     }
     textarea { min-height: 78px; resize: vertical; }
-    input:focus, textarea:focus, select:focus { border-color: var(--primary); background: #ffffff; }
+    input:focus, textarea:focus, select:focus { border-color: var(--primary); background: rgba(255, 255, 255, 0.95); }
 
     .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 680px) { .form-grid-2 { grid-template-columns: 1fr; } }
@@ -135,15 +138,24 @@
     .results-area { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-soft); }
 
     .job-card, .result-item, .publish-box {
-      background: var(--surface-soft); border: 1px solid rgba(15, 23, 42, 0.08);
+      background: var(--surface-soft);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.45);
       border-left: 4px solid var(--primary); padding: 14px 16px; border-radius: 12px;
       margin-bottom: 12px; color: var(--ink-dark); text-shadow: none;
+    }
+    html[dir="rtl"] .job-card,
+    html[dir="rtl"] .result-item,
+    html[dir="rtl"] .publish-box {
+      border-left: 1px solid rgba(255, 255, 255, 0.45);
+      border-right: 4px solid var(--primary);
     }
 
     .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .job-card h4 { font-size: 1.05rem; margin-bottom: 4px; }
     .job-meta { font-size: 0.86rem; color: var(--ink-muted); margin-bottom: 8px; }
-    .job-desc { font-size: 0.9rem; color: #1e293b; margin-bottom: 10px; }
+    .job-desc { font-size: 0.9rem; color: #0f172a; margin-bottom: 10px; line-height: 1.5; }
     .job-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 
     .job-card a, .result-item a { color: var(--primary-hover); font-weight: 700; text-decoration: none; }
@@ -156,12 +168,12 @@
 
     .source-pill {
       font-size: 0.75rem; padding: 2px 8px; border-radius: 999px;
-      background: #e2e8f0; color: var(--ink-dark); font-weight: 600; white-space: nowrap;
+      background: rgba(226, 232, 240, 0.85); color: var(--ink-dark); font-weight: 600; white-space: nowrap;
     }
 
     .apply-drawer {
       margin-top: 12px; padding: 14px; border-radius: 10px;
-      background: #f8fafc; border: 1px solid #cbd5e1; color: var(--ink-dark);
+      background: rgba(248, 250, 252, 0.78); border: 1px solid rgba(203, 213, 225, 0.8); color: var(--ink-dark);
     }
     .apply-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     @media (max-width: 680px) { .apply-grid { grid-template-columns: 1fr; } }
@@ -170,11 +182,12 @@
 
     .candidates-box {
       margin-top: 12px; padding: 12px; border-radius: 10px;
-      background: #f1f5f9; border: 1px solid #cbd5e1;
+      background: rgba(241, 245, 249, 0.78); border: 1px solid rgba(203, 213, 225, 0.8);
     }
     .candidate-list { padding-left: 20px; margin-top: 8px; }
+    html[dir="rtl"] .candidate-list { padding-left: 0; padding-right: 20px; }
     .candidate-item {
-      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;
+      background: rgba(255, 255, 255, 0.85); border: 1px solid #e2e8f0; border-radius: 8px;
       padding: 10px 12px; margin-bottom: 8px;
     }
     .candidate-score { font-size: 0.78rem; font-weight: 700; color: var(--primary-hover); }
@@ -268,7 +281,7 @@
           <input type="text" id="search-query" data-i18n-placeholder="rolePh" placeholder="Role (e.g., Cybersecurity, Software Engineer)" required />
           <input type="text" id="search-country" list="countries" data-i18n-placeholder="countryPh" placeholder="Country (e.g., Uganda, France, Japan)" required />
           <div class="search-actions">
-            <button type="button" id="add-term-btn" class="btn btn-outline" title="Add keyword">+</button>
+            <button type="button" id="add-term-btn" class="btn btn-outline" data-i18n-title="addTermTitle" title="Add keyword">+</button>
             <button type="submit" class="btn" data-i18n="searchBtn">Search</button>
           </div>
           <div id="extra-terms" style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px;"></div>
@@ -305,34 +318,34 @@
         <form id="publish-form">
           <div class="form-grid-2">
             <div class="form-group">
-              <label for="pub-company" style="color:#0f172a;">Company Name</label>
-              <input type="text" id="pub-company" placeholder="e.g., Kampala Cyber Labs" required />
+              <label for="pub-company" style="color:#0f172a;" data-i18n="pubCompanyLabel">Company Name</label>
+              <input type="text" id="pub-company" data-i18n-placeholder="pubCompanyPh" placeholder="e.g., Kampala Cyber Labs" required />
             </div>
             <div class="form-group">
-              <label for="pub-email" style="color:#0f172a;">Company Email (Receives Applicants & CVs)</label>
+              <label for="pub-email" style="color:#0f172a;" data-i18n="pubEmailLabel">Company Email (Receives Applicants & CVs)</label>
               <input type="email" id="pub-email" placeholder="hr@company.com" required />
             </div>
           </div>
           <div class="form-grid-2">
             <div class="form-group">
-              <label for="pub-address" style="color:#0f172a;">Company Address</label>
-              <input type="text" id="pub-address" placeholder="e.g., Plot 12 Kampala Rd, Uganda" required />
+              <label for="pub-address" style="color:#0f172a;" data-i18n="pubAddressLabel">Company Address</label>
+              <input type="text" id="pub-address" data-i18n-placeholder="pubAddressPh" placeholder="e.g., Plot 12 Kampala Rd, Uganda" required />
             </div>
             <div class="form-group">
-              <label for="pub-title" style="color:#0f172a;">Looking For (Job Title)</label>
-              <input type="text" id="pub-title" placeholder="e.g., SOC Analyst" required />
+              <label for="pub-title" style="color:#0f172a;" data-i18n="pubTitleLabel">Looking For (Job Title)</label>
+              <input type="text" id="pub-title" data-i18n-placeholder="pubTitlePh" placeholder="e.g., SOC Analyst" required />
             </div>
           </div>
           <div class="form-group">
-            <label for="pub-company-details" style="color:#0f172a;">Company Details</label>
-            <textarea id="pub-company-details" placeholder="What your company builds, mission, team size..." required></textarea>
+            <label for="pub-company-details" style="color:#0f172a;" data-i18n="pubCompanyDetailsLabel">Company Details</label>
+            <textarea id="pub-company-details" data-i18n-placeholder="pubCompanyDetailsPh" placeholder="What your company builds, mission, team size..." required></textarea>
           </div>
           <div class="form-group">
-            <label for="pub-description" style="color:#0f172a;">Job Description</label>
-            <textarea id="pub-description" placeholder="Responsibilities, requirements, tools, location/remote terms..." required></textarea>
+            <label for="pub-description" style="color:#0f172a;" data-i18n="pubDescLabel">Job Description</label>
+            <textarea id="pub-description" data-i18n-placeholder="pubDescPh" placeholder="Responsibilities, requirements, tools, location/remote terms..." required></textarea>
           </div>
           <div class="form-group">
-            <label for="pub-link" style="color:#0f172a;">External Apply Link (optional)</label>
+            <label for="pub-link" style="color:#0f172a;" data-i18n="pubLinkLabel">External Apply Link (optional)</label>
             <input type="url" id="pub-link" placeholder="https://example.com/apply" />
           </div>
           <button type="submit" class="btn" data-i18n="publishBtn">Publish Job</button>
@@ -378,10 +391,24 @@
         alertJobPh: 'e.g., SOC Analyst, Security Engineer', enterBtn: 'Enter LI Career', downloadCv: 'Download CV (PDF)',
         signOut: 'Sign Out', tabJobs: 'Search Jobs', tabSaved: 'Saved', tabPublish: 'Publish & Applicants',
         rolePh: 'Role (e.g., Cybersecurity, Software Engineer)', countryPh: 'Country (e.g., Uganda, France, Japan)',
-        searchBtn: 'Search', defaultBg: 'Background: Global Financial District', srcAll: 'All sources', srcPub: 'Published on LI',
+        addTermTitle: 'Add keyword', extraTermPh: 'remote / SOC',
+        searchBtn: 'Search', defaultBg: 'Background: Global Financial District', bgPrefix: 'Background:',
+        srcAll: 'All sources', srcPub: 'Published on LI',
         listingsHeading: 'Job Listings', savedHeading: 'Bookmarked Jobs', publishHeading: 'Publish a Job',
+        pubCompanyLabel: 'Company Name', pubCompanyPh: 'e.g., Kampala Cyber Labs',
+        pubEmailLabel: 'Company Email (Receives Applicants & CVs)',
+        pubAddressLabel: 'Company Address', pubAddressPh: 'e.g., Plot 12 Kampala Rd, Uganda',
+        pubTitleLabel: 'Looking For (Job Title)', pubTitlePh: 'e.g., SOC Analyst',
+        pubCompanyDetailsLabel: 'Company Details', pubCompanyDetailsPh: 'What your company builds, mission, team size...',
+        pubDescLabel: 'Job Description', pubDescPh: 'Responsibilities, requirements, tools, location/remote terms...',
+        pubLinkLabel: 'External Apply Link (optional)',
         publishBtn: 'Publish Job', publishedMsg: 'Published. Applicants & ranked CVs will appear under each job below.',
         viewApply: 'View / Apply ↗', applyBtn: 'Quick Apply', save: 'Save', saved: 'Saved', del: 'Delete',
+        detailsLabel: 'Details:', companyLabel: 'Company:', listingFallback: 'Listing',
+        applicantsZero: 'Applicants & CVs (0)', noApplicantsYet: 'No applicants yet. Sent to:',
+        bestCandidatesPrefix: 'Best Candidates (Sorted #1 → #', inboxLabel: 'Inbox:',
+        matchScoreLabel: 'Match Score:', expLabel: 'Experience:', expYesPrefix: 'Yes (', expYearsSuffix: ' yrs)', expNo: 'No',
+        emailCandidate: 'Email Candidate', exportCvPdf: 'Export CV (PDF)',
         loading: 'Loading job listings from multiple sources...', noMatch: 'No matching listings for this filter—try Google Jobs or publish one.',
         noSaved: 'No saved jobs yet. Click Save on any listing.', signedIn: 'Signed in as', alertPrefix: 'Alert:',
         appName: 'Full Name', appEmail: 'Email', appPhone: 'Phone', appExpQ: 'Do you have experience?',
@@ -396,10 +423,24 @@
         alertJobPh: 'مثال: محلل أمن سيبراني', enterBtn: 'الدخول إلى LI Career', downloadCv: 'تحميل السيرة (PDF)',
         signOut: 'تسجيل الخروج', tabJobs: 'بحث الوظائف', tabSaved: 'المحفوظات', tabPublish: 'النشر والمتقدمون',
         rolePh: 'الدور (مثال: أمن سيبراني)', countryPh: 'الدولة (مثال: أوغندا، فرنسا)',
-        searchBtn: 'بحث', defaultBg: 'الخلفية: الحي المالي العالمي', srcAll: 'كل المصادر', srcPub: 'منشور على LI',
+        addTermTitle: 'إضافة كلمة مفتاحية', extraTermPh: 'عن بُعد / SOC',
+        searchBtn: 'بحث', defaultBg: 'الخلفية: الحي المالي العالمي', bgPrefix: 'الخلفية:',
+        srcAll: 'كل المصادر', srcPub: 'منشور على LI',
         listingsHeading: 'قائمة الوظائف', savedHeading: 'الوظائف المحفوظة', publishHeading: 'نشر وظيفة جديدة',
+        pubCompanyLabel: 'اسم الشركة', pubCompanyPh: 'مثال: مختبرات كمبالا للأمن',
+        pubEmailLabel: 'بريد الشركة (لاستقبال الطلبات والسير الذاتية)',
+        pubAddressLabel: 'عنوان الشركة', pubAddressPh: 'مثال: كمبالا، أوغندا',
+        pubTitleLabel: 'المطلوب (المسمى الوظيفي)', pubTitlePh: 'مثال: محلل أمن سيبراني',
+        pubCompanyDetailsLabel: 'تفاصيل الشركة', pubCompanyDetailsPh: 'مجال الشركة، رسالتها، حجم الفريق...',
+        pubDescLabel: 'وصف الوظيفة', pubDescPh: 'المسؤوليات، المتطلبات، الأدوات، نظام العمل...',
+        pubLinkLabel: 'رابط تقديم خارجي (اختياري)',
         publishBtn: 'نشر الوظيفة', publishedMsg: 'تم النشر. ستظهر طلبات المتقدمين مرتبة تحت كل وظيفة.',
         viewApply: 'عرض / تقديم ↗', applyBtn: 'تقديم سريع', save: 'حفظ', saved: 'محفوظ', del: 'حذف',
+        detailsLabel: 'التفاصيل:', companyLabel: 'الشركة:', listingFallback: 'إعلان',
+        applicantsZero: 'المتقدمون والسير الذاتية (0)', noApplicantsYet: 'لا يوجد متقدمون بعد. يُرسل إلى:',
+        bestCandidatesPrefix: 'أفضل المرشحين (مرتب #1 ← #', inboxLabel: 'البريد:',
+        matchScoreLabel: 'نسبة التوافق:', expLabel: 'الخبرة:', expYesPrefix: 'نعم (', expYearsSuffix: ' سنوات)', expNo: 'لا',
+        emailCandidate: 'مراسلة المرشح', exportCvPdf: 'تصدير السيرة (PDF)',
         loading: 'جارٍ التحميل...', noMatch: 'لا توجد نتائج مطابقة.', noSaved: 'لا توجد وظائف محفوظة بعد.',
         signedIn: 'تم الدخول كـ', alertPrefix: 'تنبيه:', appName: 'الاسم الكامل', appEmail: 'البريد الإلكتروني',
         appPhone: 'رقم الهاتف', appExpQ: 'هل لديك خبرة؟', yes: 'نعم', no: 'لا', appYears: 'كم سنة؟',
@@ -408,6 +449,7 @@
     };
 
     const countryLandmarks = {
+      sweden: { label: 'Stockholm, Sweden — Gamla Stan', url: 'https://images.unsplash.com/photo-1509356843151-3e7d96241e11?auto=format&fit=crop&w=1600&q=80' },
       france: { label: 'Paris, France — Eiffel Tower', url: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1600&q=80' },
       'united kingdom': { label: 'London, UK — Tower Bridge', url: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1600&q=80' },
       'united states': { label: 'New York, USA — Manhattan', url: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1600&q=80' },
@@ -429,6 +471,11 @@
         '"': '&quot;',
         "'": '&#39;'
       }[c]));
+    }
+    function stripHtml(html = '') {
+      const div = document.createElement('div');
+      div.innerHTML = String(html);
+      return (div.textContent || div.innerText || '').replace(/\s+/g, ' ').trim();
     }
     function safeUrl(u) {
       try {
@@ -458,6 +505,8 @@
         if (val.includes('<br')) el.innerHTML = val; else el.textContent = val;
       });
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+      document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+      document.querySelectorAll('.extra-term-input').forEach(el => { el.placeholder = t('extraTermPh'); });
       const profile = readJson(PROFILE_KEY, null);
       if (profile?.email) applyGreeting(profile);
       if (lastSearchState) renderSearchResults();
@@ -522,23 +571,25 @@
         .sort((a, b) => scoreCandidate(b) - scoreCandidate(a));
 
       if (!matches.length) {
-        return `<div class="candidates-box"><strong>Applicants & CVs (0)</strong><p class="job-meta" style="margin:6px 0 0;">No applicants yet. Sent to: ${escapeHtml(job.companyEmail || 'publisher')}</p></div>`;
+        return `<div class="candidates-box"><strong>${escapeHtml(t('applicantsZero'))}</strong><p class="job-meta" style="margin:6px 0 0;">${escapeHtml(t('noApplicantsYet'))} ${escapeHtml(job.companyEmail || 'publisher')}</p></div>`;
       }
 
       const items = matches.map(app => {
         const score = scoreCandidate(app);
-        const expText = app.hasExp === 'yes' ? `Yes (${escapeHtml(app.years || '0')} yrs)` : 'No';
+        const expText = app.hasExp === 'yes'
+          ? `${escapeHtml(t('expYesPrefix'))}${escapeHtml(app.years || '0')}${escapeHtml(t('expYearsSuffix'))}`
+          : escapeHtml(t('expNo'));
         const mailto = `mailto:${encodeURIComponent(app.email)}?subject=${encodeURIComponent(`Application for ${job.title} at ${job.company}`)}`;
         return `
           <li class="candidate-item">
             <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
               <strong>${escapeHtml(app.name)}</strong>
-              <span class="candidate-score">Match Score: ${score}/100</span>
+              <span class="candidate-score">${escapeHtml(t('matchScoreLabel'))} ${score}/100</span>
             </div>
-            <div class="job-meta">${escapeHtml(app.email)} • ${escapeHtml(app.phone)} • Experience: ${expText}</div>
+            <div class="job-meta">${escapeHtml(app.email)} • ${escapeHtml(app.phone)} • ${escapeHtml(t('expLabel'))} ${expText}</div>
             <div class="job-actions">
-              <a href="${mailto}">Email Candidate</a>
-              <button type="button" class="btn btn-outline btn-sm" data-print-cv="${encodeURIComponent(JSON.stringify({ ...app, role: job.title }))}">Export CV (PDF)</button>
+              <a href="${mailto}">${escapeHtml(t('emailCandidate'))}</a>
+              <button type="button" class="btn btn-outline btn-sm" data-print-cv="${encodeURIComponent(JSON.stringify({ ...app, role: job.title }))}">${escapeHtml(t('exportCvPdf'))}</button>
             </div>
           </li>
         `;
@@ -546,7 +597,7 @@
 
       return `
         <div class="candidates-box">
-          <strong>Best Candidates (Sorted #1 → #${matches.length}) • Inbox: ${escapeHtml(job.companyEmail || 'N/A')}</strong>
+          <strong>${escapeHtml(t('bestCandidatesPrefix'))}${matches.length}) • ${escapeHtml(t('inboxLabel'))} ${escapeHtml(job.companyEmail || 'N/A')}</strong>
           <ol class="candidate-list">${items}</ol>
         </div>
       `;
@@ -562,10 +613,15 @@
         company: job.company,
         companyEmail: job.companyEmail || '',
         country: job.country,
+        description: job.description || '',
+        jobType: job.jobType || '',
+        salary: job.salary || '',
         url: job.url || '#',
-        source: job.source || 'Listing'
+        source: job.source || t('listingFallback')
       }));
       const cardId = `app-${btoa(unescape(encodeURIComponent(jobKey(job)))).replace(/[^a-zA-Z0-9]/g, '').slice(0, 14)}`;
+      const detailsLine = [job.jobType, job.salary].filter(Boolean).join(' • ');
+      const shortDesc = stripHtml(job.description || '').slice(0, 360);
 
       return `
         <div class="job-card">
@@ -574,10 +630,11 @@
               <h4>${escapeHtml(job.title)}</h4>
               <div class="job-meta">${escapeHtml(job.company)} • ${escapeHtml(job.country)}${job.address ? ` • ${escapeHtml(job.address)}` : ''}</div>
             </div>
-            <span class="source-pill">${escapeHtml(job.source || 'Listing')}</span>
+            <span class="source-pill">${escapeHtml(job.source || t('listingFallback'))}</span>
           </div>
-          ${job.companyDetails ? `<div class="job-meta"><strong>Company:</strong> ${escapeHtml(job.companyDetails)}</div>` : ''}
-          ${job.description ? `<div class="job-desc">${escapeHtml(job.description)}</div>` : ''}
+          ${detailsLine ? `<div class="job-meta"><strong>${escapeHtml(t('detailsLabel'))}</strong> ${escapeHtml(detailsLine)}</div>` : ''}
+          ${job.companyDetails ? `<div class="job-meta"><strong>${escapeHtml(t('companyLabel'))}</strong> ${escapeHtml(job.companyDetails)}</div>` : ''}
+          ${shortDesc ? `<div class="job-desc">${escapeHtml(shortDesc)}${stripHtml(job.description || '').length > 360 ? '…' : ''}</div>` : ''}
           <div class="job-actions">
             ${job.url && job.url !== '#' ? `<a href="${safeUrl(job.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('viewApply'))}</a>` : ''}
             <button type="button" class="btn btn-outline btn-sm" data-toggle-apply="${cardId}">${escapeHtml(t('applyBtn'))}</button>
@@ -634,14 +691,15 @@
       const img = new Image();
       img.onload = () => {
         document.body.style.backgroundImage = `url("${url}")`;
-        document.getElementById('landmark-caption').textContent = `Background: ${label}`;
+        document.getElementById('landmark-caption').textContent = `${t('bgPrefix')} ${label}`;
       };
-      img.onerror = () => { document.getElementById('landmark-caption').textContent = `Background: ${label}`; };
+      img.onerror = () => { document.getElementById('landmark-caption').textContent = `${t('bgPrefix')} ${label}`; };
       img.src = url;
     }
 
     async function updateCountryBackground(country) {
       const key = country.trim().toLowerCase();
+      document.getElementById('landmark-caption').textContent = `${t('bgPrefix')} ${country}`;
       if (countryLandmarks[key]) { applyBackground(countryLandmarks[key].url, countryLandmarks[key].label); return; }
       if (landmarkCache.has(key)) { const c = landmarkCache.get(key); applyBackground(c.url, c.label); return; }
       try {
@@ -658,7 +716,7 @@
     }
 
     async function fetchAggregatedJobs(query, country) {
-      const cacheKey = `li_jobs_cache:${query.toLowerCase()}::${country.toLowerCase()}`;
+      const cacheKey = `li_jobs_cache_v2:${query.toLowerCase()}::${country.toLowerCase()}`;
       try {
         const raw = sessionStorage.getItem(cacheKey);
         if (raw) { const p = JSON.parse(raw); if (Date.now() - p.ts < CACHE_TTL_MS) return p.jobs; }
@@ -666,11 +724,41 @@
       const q = encodeURIComponent(query), c = encodeURIComponent(country);
       const tasks = [
         fetch(`https://himalayas.app/jobs/api/search?q=${q}&country=${c}`).then(r => r.ok ? r.json() : null)
-          .then(d => (d?.jobs || d?.results || []).slice(0, 10).map(j => ({ title: j.title, company: j.companyName || 'Company', country: (j.locationRestrictions || []).join(', ') || 'Remote', url: safeUrl(j.applicationLink || j.url || '#'), source: 'Himalayas', sourceKey: 'himalayas' }))),
+          .then(d => (d?.jobs || d?.results || []).slice(0, 10).map(j => ({
+            title: j.title,
+            company: j.companyName || 'Company',
+            country: (j.locationRestrictions || []).join(', ') || 'Remote',
+            description: j.excerpt || j.description || '',
+            jobType: j.employmentType || '',
+            salary: j.maxSalary ? `${j.currency || ''} ${j.minSalary || ''}–${j.maxSalary}` : '',
+            url: safeUrl(j.applicationLink || j.url || '#'),
+            source: 'Himalayas',
+            sourceKey: 'himalayas'
+          }))),
         fetch(`https://jobicy.com/api/v2/remote-jobs?count=15&tag=${q}`).then(r => r.ok ? r.json() : null)
-          .then(d => (d?.jobs || []).slice(0, 10).map(j => ({ title: j.jobTitle, company: j.companyName || 'Company', country: j.jobGeo || 'Remote', url: safeUrl(j.url || '#'), source: 'Jobicy', sourceKey: 'jobicy' }))),
+          .then(d => (d?.jobs || []).slice(0, 10).map(j => ({
+            title: j.jobTitle,
+            company: j.companyName || 'Company',
+            country: j.jobGeo || 'Remote',
+            description: j.jobExcerpt || j.jobDescription || '',
+            jobType: Array.isArray(j.jobType) ? j.jobType.join(', ') : (j.jobType || ''),
+            salary: j.annualSalaryMin || j.annualSalaryMax ? `${j.salaryCurrency || ''} ${j.annualSalaryMin || ''}–${j.annualSalaryMax || ''}` : '',
+            url: safeUrl(j.url || '#'),
+            source: 'Jobicy',
+            sourceKey: 'jobicy'
+          }))),
         fetch(`https://remotive.com/api/remote-jobs?search=${q}`).then(r => r.ok ? r.json() : null)
-          .then(d => (d?.jobs || []).slice(0, 10).map(j => ({ title: j.title, company: j.company_name || 'Company', country: j.candidate_required_location || 'Global / Remote', url: safeUrl(j.url || '#'), source: 'Remotive', sourceKey: 'remotive' })))
+          .then(d => (d?.jobs || []).slice(0, 10).map(j => ({
+            title: j.title,
+            company: j.company_name || 'Company',
+            country: j.candidate_required_location || 'Global / Remote',
+            description: j.description || '',
+            jobType: j.job_type || '',
+            salary: j.salary || '',
+            url: safeUrl(j.url || '#'),
+            source: 'Remotive',
+            sourceKey: 'remotive'
+          })))
       ];
       const merged = (await Promise.allSettled(tasks)).flatMap(s => s.status === 'fulfilled' ? s.value : []);
       const seen = new Set();
@@ -685,11 +773,27 @@
 
     function renderSearchResults() {
       if (!lastSearchState) return;
-      const { publishedMatches, apiJobs, searchTerms, sourceFilter } = lastSearchState;
-      const list = [];
-      if (sourceFilter === 'all' || sourceFilter === 'published') list.push(...publishedMatches);
-      if (sourceFilter === 'all') list.push(...apiJobs);
-      else if (sourceFilter !== 'published') list.push(...apiJobs.filter(j => j.sourceKey === sourceFilter));
+      const { publishedMatches, apiJobs, searchTerms, sourceFilter, query = '', country = '' } = lastSearchState;
+      const baseList = [];
+      if (sourceFilter === 'all' || sourceFilter === 'published') baseList.push(...publishedMatches);
+      if (sourceFilter === 'all') baseList.push(...apiJobs);
+      else if (sourceFilter !== 'published') baseList.push(...apiJobs.filter(j => j.sourceKey === sourceFilter));
+
+      const qWords = String(query).toLowerCase().split(/\s+/).filter(Boolean);
+      const cLower = String(country).trim().toLowerCase();
+
+      const filtered = baseList.filter(job => {
+        if (job.sourceKey === 'published') return true;
+        const hay = `${job.title} ${job.company} ${job.country} ${job.description || ''}`.toLowerCase();
+        return qWords.length ? qWords.some(w => hay.includes(w)) : true;
+      });
+
+      const list = filtered.length ? filtered : baseList;
+      list.sort((a, b) => {
+        const aMatch = cLower && String(a.country || '').toLowerCase().includes(cLower) ? 1 : 0;
+        const bMatch = cLower && String(b.country || '').toLowerCase().includes(cLower) ? 1 : 0;
+        return bMatch - aMatch;
+      });
 
       const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(searchTerms)}`;
       const googleJobsUrl = `https://www.google.com/search?q=${encodeURIComponent(searchTerms)}&ibp=htl;jobs`;
@@ -736,7 +840,7 @@
 
     document.getElementById('add-term-btn').addEventListener('click', () => {
       const wrap = document.createElement('div'); wrap.className = 'extra-term-wrap';
-      const input = document.createElement('input'); input.type = 'text'; input.className = 'extra-term-input'; input.placeholder = 'remote / SOC'; input.style.maxWidth = '220px';
+      const input = document.createElement('input'); input.type = 'text'; input.className = 'extra-term-input'; input.placeholder = t('extraTermPh'); input.style.maxWidth = '220px';
       const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'btn btn-outline'; rm.textContent = '×'; rm.addEventListener('click', () => wrap.remove());
       wrap.append(input, rm); document.getElementById('extra-terms').appendChild(wrap);
     });
@@ -755,7 +859,7 @@
         title: document.getElementById('pub-title').value.trim(),
         description: document.getElementById('pub-description').value.trim(),
         url: safeUrl(document.getElementById('pub-link').value.trim() || '#'),
-        source: 'Published on LI',
+        source: t('srcPub'),
         sourceKey: 'published'
       });
       writeJson(JOBS_KEY, jobs); updateCounters(); renderPublishedManager(); e.target.reset();
@@ -812,16 +916,16 @@
       syncCvSheet(app, e.target.dataset.jobTitle);
 
       fetch('https://li-career-intake.licareer2.workers.dev', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        companyEmail: e.target.dataset.companyEmail || '',
-        company: e.target.dataset.company || '',
-        jobTitle: e.target.dataset.jobTitle || '',
-        applicant: app
-      })
-    }).catch(() => {});
-      
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          companyEmail: e.target.dataset.companyEmail || '',
+          company: e.target.dataset.company || '',
+          jobTitle: e.target.dataset.jobTitle || '',
+          applicant: app
+        })
+      }).catch(() => {});
+
       const apps = readJson(APPS_KEY, []);
       apps.unshift({
         ...app,
@@ -852,7 +956,7 @@
         .filter(j => `${j.title} ${j.company} ${j.country} ${j.description || ''}`.toLowerCase().includes(qLower) || j.country.toLowerCase().includes(cLower))
         .map(j => ({ ...j, sourceKey: 'published' }));
       const apiJobs = await fetchAggregatedJobs(query, country);
-      lastSearchState = { publishedMatches, apiJobs, searchTerms, sourceFilter: document.getElementById('source-filter').value };
+      lastSearchState = { publishedMatches, apiJobs, searchTerms, query, country, sourceFilter: document.getElementById('source-filter').value };
       renderSearchResults();
     });
 

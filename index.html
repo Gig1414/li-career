@@ -421,9 +421,30 @@
     let lastSearchState = null;
 
     function t(k) { return I18N[currentLang]?.[k] ?? I18N.en[k] ?? k; }
-    function escapeHtml(v = '') { return String(v).replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[c])); }
-    function safeUrl(u) { try { const p = new URL(u); return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : '#'; } catch { return '#'; } }
-    function readJson(k, f) { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(f)); } catch { return f; } }
+    function escapeHtml(v = '') {
+      return String(v).replace(/[&<>"']/g, c => ({
+        '&': '&',
+        '<': '<',
+        '>': '>',
+        '"': '"',
+        "'": '''
+      }[c]));
+    }
+    function safeUrl(u) {
+      try {
+        const p = new URL(u);
+        return (p.protocol === 'https:' || p.protocol === 'http:') ? p.href : '#';
+      } catch {
+        return '#';
+      }
+    }
+    function readJson(k, f) {
+      try {
+        return JSON.parse(localStorage.getItem(k) || JSON.stringify(f));
+      } catch {
+        return f;
+      }
+    }
     function writeJson(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
 
     function applyLanguage(lang) {
@@ -573,7 +594,7 @@
               <span><strong>${escapeHtml(t('appExpQ'))}</strong></span>
               <label style="color:#0f172a; margin:0; display:inline-flex; gap:4px; align-items:center;"><input type="radio" name="hasExp" value="yes" ${app.hasExp === 'yes' ? 'checked' : ''} required /> ${escapeHtml(t('yes'))}</label>
               <label style="color:#0f172a; margin:0; display:inline-flex; gap:4px; align-items:center;"><input type="radio" name="hasExp" value="no" ${app.hasExp !== 'yes' ? 'checked' : ''} /> ${escapeHtml(t('no'))}</label>
-              <input type="number" name="years" min="0" max="50" step="0.5" value="${escapeHtml(app.years || '')}" placeholder="${escapeHtml(t('appYears'))}" style="width:140px;" />
+              <input type="number" name="years" min="0" max="50" step="0.5" value="${escapeHtml(app.years || '')}" placeholder="${escapeHtml(t('appYears'))}" style="width:140px;" ${app.hasExp === 'yes' ? '' : 'disabled'} />
             </div>
             <button type="submit" class="btn btn-sm">${escapeHtml(t('submitApp'))}</button>
             <div class="apply-status hidden"></div>
@@ -741,18 +762,33 @@
       document.getElementById('publish-status').textContent = t('publishedMsg');
     });
 
+    document.addEventListener('change', e => {
+      if (e.target.matches('[data-apply-form] input[name="hasExp"]')) {
+        const form = e.target.closest('[data-apply-form]');
+        const yearsInput = form?.querySelector('input[name="years"]');
+        if (yearsInput) yearsInput.disabled = e.target.value !== 'yes';
+      }
+    });
+
     document.addEventListener('click', e => {
       const toggleBtn = e.target.closest('[data-toggle-apply]');
       if (toggleBtn) { document.getElementById(toggleBtn.dataset.toggleApply)?.classList.toggle('hidden'); return; }
       const printBtn = e.target.closest('[data-print-cv]');
       if (printBtn) {
-        const data = JSON.parse(decodeURIComponent(printBtn.dataset.printCv));
-        syncCvSheet(data, data.role);
-        window.print();
+        try {
+          const data = JSON.parse(decodeURIComponent(printBtn.dataset.printCv));
+          syncCvSheet(data, data.role);
+          window.print();
+        } catch {}
         return;
       }
       const saveBtn = e.target.closest('[data-save]');
-      if (saveBtn) { toggleSaveJob(JSON.parse(decodeURIComponent(saveBtn.dataset.save))); return; }
+      if (saveBtn) {
+        try {
+          toggleSaveJob(JSON.parse(decodeURIComponent(saveBtn.dataset.save)));
+        } catch {}
+        return;
+      }
       const delBtn = e.target.closest('[data-delete-id]');
       if (delBtn) {
         writeJson(JOBS_KEY, readJson(JOBS_KEY, []).filter(j => j.id !== delBtn.dataset.deleteId));
@@ -764,12 +800,13 @@
       if (!e.target.matches('[data-apply-form]')) return;
       e.preventDefault();
       const fd = new FormData(e.target);
+      const hasExp = String(fd.get('hasExp') || 'no');
       const app = {
         name: String(fd.get('name') || '').trim(),
         email: String(fd.get('email') || '').trim(),
         phone: String(fd.get('phone') || '').trim(),
-        hasExp: String(fd.get('hasExp') || 'no'),
-        years: String(fd.get('years') || '').trim()
+        hasExp,
+        years: hasExp === 'yes' ? String(fd.get('years') || '').trim() : ''
       };
       writeJson(APPLICANT_KEY, app);
       syncCvSheet(app, e.target.dataset.jobTitle);

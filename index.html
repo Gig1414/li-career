@@ -811,6 +811,17 @@
       writeJson(APPLICANT_KEY, app);
       syncCvSheet(app, e.target.dataset.jobTitle);
 
+      fetch('https://li-career-intake.licareer2.workers.dev', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        companyEmail: e.target.dataset.companyEmail || '',
+        company: e.target.dataset.company || '',
+        jobTitle: e.target.dataset.jobTitle || '',
+        applicant: app
+      })
+    }).catch(() => {});
+      
       const apps = readJson(APPS_KEY, []);
       apps.unshift({
         ...app,

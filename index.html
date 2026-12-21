@@ -88,7 +88,7 @@
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #ffffff; }
 
-    input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"], textarea, select {
+    input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="number"], input[type="file"], textarea, select {
       width: 100%; padding: 10px 13px; border: 1.5px solid var(--border-soft); border-radius: 10px;
       font-size: 0.95rem; outline: none; background: rgba(255, 255, 255, 0.82); color: var(--ink-dark);
     }
@@ -161,6 +161,8 @@
     .job-card a, .result-item a { color: var(--primary-hover); font-weight: 700; text-decoration: none; }
     .job-card a:hover, .result-item a:hover { text-decoration: underline; }
 
+    .external-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
     .badge {
       display: inline-block; font-size: 0.8rem; padding: 5px 12px; border-radius: 999px;
       background: rgba(15, 23, 42, 0.62); color: #ffffff; font-weight: 600;
@@ -179,6 +181,7 @@
     @media (max-width: 680px) { .apply-grid { grid-template-columns: 1fr; } }
     .exp-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin: 10px 0; font-size: 0.9rem; }
     .apply-status { margin-top: 8px; font-size: 0.88rem; font-weight: 600; color: #15803d; }
+    .apply-error { margin-top: 8px; font-size: 0.88rem; font-weight: 600; color: #b91c1c; }
 
     .candidates-box {
       margin-top: 12px; padding: 12px; border-radius: 10px;
@@ -249,7 +252,7 @@
         </div>
         <div id="alert-job-group" class="form-group hidden">
           <label for="alert-job-title" data-i18n="alertJobLabel">Specific Job for Alerts</label>
-          <input type="text" id="alert-job-title" data-i18n-placeholder="alertJobPh" placeholder="e.g., SOC Analyst, Security Engineer" />
+          <input type="text" id="alert-job-title" list="job-roles" data-i18n-placeholder="alertJobPh" placeholder="e.g., SOC Analyst, Security Engineer" />
         </div>
         <button type="submit" class="btn" style="margin-top: 10px;" data-i18n="enterBtn">Enter LI Career</button>
       </form>
@@ -278,8 +281,8 @@
 
       <div id="search-view">
         <form id="search-form" class="search-row">
-          <input type="text" id="search-query" data-i18n-placeholder="rolePh" placeholder="Role (e.g., Cybersecurity, Software Engineer)" required />
-          <input type="text" id="search-country" list="countries" data-i18n-placeholder="countryPh" placeholder="Country (e.g., Uganda, France, Japan)" required />
+          <input type="text" id="search-query" list="job-roles" data-i18n-placeholder="rolePh" placeholder="Role (e.g., Geology, Cybersecurity, Software Engineer)" required />
+          <input type="text" id="search-country" list="countries" data-i18n-placeholder="countryPh" placeholder="Country (e.g., Uganda, UAE, France)" required />
           <div class="search-actions">
             <button type="button" id="add-term-btn" class="btn btn-outline" data-i18n-title="addTermTitle" title="Add keyword">+</button>
             <button type="submit" class="btn" data-i18n="searchBtn">Search</button>
@@ -287,8 +290,12 @@
           <div id="extra-terms" style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px;"></div>
         </form>
 
+        <datalist id="job-roles">
+          <option value="Geology"><option value="Geologist"><option value="Hydrogeologist"><option value="Mining Engineer"><option value="Petroleum Geologist"><option value="Geophysicist"><option value="Environmental Scientist"><option value="Cybersecurity Analyst"><option value="SOC Analyst"><option value="Penetration Tester"><option value="Software Engineer"><option value="Full-Stack Developer"><option value="Data Scientist"><option value="AI / ML Engineer"><option value="Cloud Architect"><option value="DevOps Engineer"><option value="Civil Engineer"><option value="Mechanical Engineer"><option value="Electrical Engineer"><option value="Accountant"><option value="Financial Analyst"><option value="Product Manager"><option value="Project Manager"><option value="Marketing Manager"><option value="HR Specialist"><option value="Doctor / Physician"><option value="Nurse"><option value="Pharmacist"><option value="Teacher / Lecturer"><option value="Legal Counsel">
+        </datalist>
+
         <datalist id="countries">
-          <option value="France"><option value="Germany"><option value="Japan"><option value="Kenya"><option value="Netherlands"><option value="Sweden"><option value="Switzerland"><option value="Uganda"><option value="United Arab Emirates"><option value="United Kingdom"><option value="United States">
+          <option value="Algeria"><option value="Argentina"><option value="Australia"><option value="Austria"><option value="Bahrain"><option value="Belgium"><option value="Brazil"><option value="Canada"><option value="Chile"><option value="China"><option value="Colombia"><option value="Denmark"><option value="Egypt"><option value="Ethiopia"><option value="Finland"><option value="France"><option value="Germany"><option value="Ghana"><option value="Greece"><option value="India"><option value="Indonesia"><option value="Ireland"><option value="Italy"><option value="Japan"><option value="Jordan"><option value="Kenya"><option value="Kuwait"><option value="Malaysia"><option value="Mexico"><option value="Morocco"><option value="Netherlands"><option value="New Zealand"><option value="Nigeria"><option value="Norway"><option value="Oman"><option value="Pakistan"><option value="Philippines"><option value="Poland"><option value="Portugal"><option value="Qatar"><option value="Romania"><option value="Rwanda"><option value="Saudi Arabia"><option value="Singapore"><option value="South Africa"><option value="South Korea"><option value="Spain"><option value="Sweden"><option value="Switzerland"><option value="Tanzania"><option value="Thailand"><option value="Tunisia"><option value="Turkey"><option value="Uganda"><option value="Ukraine"><option value="United Arab Emirates"><option value="United Kingdom"><option value="United States"><option value="Vietnam">
         </datalist>
 
         <div class="meta-bar">
@@ -333,7 +340,7 @@
             </div>
             <div class="form-group">
               <label for="pub-title" style="color:#0f172a;" data-i18n="pubTitleLabel">Looking For (Job Title)</label>
-              <input type="text" id="pub-title" data-i18n-placeholder="pubTitlePh" placeholder="e.g., SOC Analyst" required />
+              <input type="text" id="pub-title" list="job-roles" data-i18n-placeholder="pubTitlePh" placeholder="e.g., SOC Analyst or Geologist" required />
             </div>
           </div>
           <div class="form-group">
@@ -380,6 +387,7 @@
     const APPLICANT_KEY = 'li_career_applicant_v1';
     const LANG_KEY = 'li_career_lang_v1';
     const CACHE_TTL_MS = 20 * 60 * 1000;
+    const MAX_CV_BYTES = 2 * 1024 * 1024;
     const landmarkCache = new Map();
 
     const I18N = {
@@ -388,17 +396,17 @@
         getStarted: 'Get Started / Sign In', signInTitle: 'Sign In', signInSub: 'Personalize your theme and optional job alert preferences.',
         emailLabel: 'Email Address', themeLabel: 'Theme', male: 'Male', female: 'Female',
         alertCheckbox: 'Track a specific job alert preference', alertJobLabel: 'Specific Job for Alerts',
-        alertJobPh: 'e.g., SOC Analyst, Security Engineer', enterBtn: 'Enter LI Career', downloadCv: 'Download CV (PDF)',
+        alertJobPh: 'e.g., Geology, SOC Analyst, Security Engineer', enterBtn: 'Enter LI Career', downloadCv: 'Download CV (PDF)',
         signOut: 'Sign Out', tabJobs: 'Search Jobs', tabSaved: 'Saved', tabPublish: 'Publish & Applicants',
-        rolePh: 'Role (e.g., Cybersecurity, Software Engineer)', countryPh: 'Country (e.g., Uganda, France, Japan)',
-        addTermTitle: 'Add keyword', extraTermPh: 'remote / SOC',
+        rolePh: 'Role (e.g., Geology, Cybersecurity, Software Engineer)', countryPh: 'Country (e.g., Uganda, UAE, France)',
+        addTermTitle: 'Add keyword', extraTermPh: 'mining / remote / SOC',
         searchBtn: 'Search', defaultBg: 'Background: Global Financial District', bgPrefix: 'Background:',
         srcAll: 'All sources', srcPub: 'Published on LI',
         listingsHeading: 'Job Listings', savedHeading: 'Bookmarked Jobs', publishHeading: 'Publish a Job',
         pubCompanyLabel: 'Company Name', pubCompanyPh: 'e.g., Kampala Cyber Labs',
         pubEmailLabel: 'Company Email (Receives Applicants & CVs)',
         pubAddressLabel: 'Company Address', pubAddressPh: 'e.g., Plot 12 Kampala Rd, Uganda',
-        pubTitleLabel: 'Looking For (Job Title)', pubTitlePh: 'e.g., SOC Analyst',
+        pubTitleLabel: 'Looking For (Job Title)', pubTitlePh: 'e.g., SOC Analyst or Geologist',
         pubCompanyDetailsLabel: 'Company Details', pubCompanyDetailsPh: 'What your company builds, mission, team size...',
         pubDescLabel: 'Job Description', pubDescPh: 'Responsibilities, requirements, tools, location/remote terms...',
         pubLinkLabel: 'External Apply Link (optional)',
@@ -408,29 +416,33 @@
         applicantsZero: 'Applicants & CVs (0)', noApplicantsYet: 'No applicants yet. Sent to:',
         bestCandidatesPrefix: 'Best Candidates (Sorted #1 → #', inboxLabel: 'Inbox:',
         matchScoreLabel: 'Match Score:', expLabel: 'Experience:', expYesPrefix: 'Yes (', expYearsSuffix: ' yrs)', expNo: 'No',
+        cvFileLabel: 'Upload CV (PDF / DOC / DOCX, max 2MB)', cvAttachedPrefix: 'CV attached:', cvNone: 'No CV file attached',
+        cvTooLarge: 'CV file must be 2MB or smaller.',
         emailCandidate: 'Email Candidate', exportCvPdf: 'Export CV (PDF)',
-        loading: 'Loading job listings from multiple sources...', noMatch: 'No matching listings for this filter—try Google Jobs or publish one.',
+        loading: 'Loading job listings from multiple sources...',
+        noMatch: 'No direct API listings matched this role in the integrated feeds—use NaukriGulf, LinkedIn, SEEK, or Google Jobs below, or publish one.',
         noSaved: 'No saved jobs yet. Click Save on any listing.', signedIn: 'Signed in as', alertPrefix: 'Alert:',
         appName: 'Full Name', appEmail: 'Email', appPhone: 'Phone', appExpQ: 'Do you have experience?',
         yes: 'Yes', no: 'No', appYears: 'How many years?', submitApp: 'Submit Application',
-        appSaved: 'Application sent to publisher & CV added to ranked candidates.'
+        appSaved: 'Application sent to publisher & CV added to ranked candidates.',
+        extNaukriGulf: 'NaukriGulf ↗', extLinkedIn: 'LinkedIn Jobs ↗', extSeek: 'SEEK ↗', extGoogleJobs: 'Google Jobs ↗', extGoogleSearch: 'Google Search ↗'
       },
       ar: {
         welcomeTitle: 'مرحباً بك في LI،<br />استمتع بالبحث عن الوظائف', welcomeSub: 'اكتشف الفرص المهنية العالمية، واحفظ الوظائف، أو انشر شواغر حول العالم.',
         getStarted: 'ابدأ الآن / تسجيل الدخول', signInTitle: 'تسجيل الدخول', signInSub: 'خصّص السمة وتفضيلات تنبيهات الوظائف.',
         emailLabel: 'البريد الإلكتروني', themeLabel: 'السمة', male: 'ذكر', female: 'أنثى',
         alertCheckbox: 'تتبع تنبيه لوظيفة محددة', alertJobLabel: 'مسمى وظيفي للتنبيهات',
-        alertJobPh: 'مثال: محلل أمن سيبراني', enterBtn: 'الدخول إلى LI Career', downloadCv: 'تحميل السيرة (PDF)',
+        alertJobPh: 'مثال: جيولوجيا، محلل أمن سيبراني', enterBtn: 'الدخول إلى LI Career', downloadCv: 'تحميل السيرة (PDF)',
         signOut: 'تسجيل الخروج', tabJobs: 'بحث الوظائف', tabSaved: 'المحفوظات', tabPublish: 'النشر والمتقدمون',
-        rolePh: 'الدور (مثال: أمن سيبراني)', countryPh: 'الدولة (مثال: أوغندا، فرنسا)',
-        addTermTitle: 'إضافة كلمة مفتاحية', extraTermPh: 'عن بُعد / SOC',
+        rolePh: 'الدور (مثال: جيولوجيا، أمن سيبراني)', countryPh: 'الدولة (مثال: أوغندا، الإمارات، فرنسا)',
+        addTermTitle: 'إضافة كلمة مفتاحية', extraTermPh: 'تعدين / عن بُعد / SOC',
         searchBtn: 'بحث', defaultBg: 'الخلفية: الحي المالي العالمي', bgPrefix: 'الخلفية:',
         srcAll: 'كل المصادر', srcPub: 'منشور على LI',
         listingsHeading: 'قائمة الوظائف', savedHeading: 'الوظائف المحفوظة', publishHeading: 'نشر وظيفة جديدة',
         pubCompanyLabel: 'اسم الشركة', pubCompanyPh: 'مثال: مختبرات كمبالا للأمن',
         pubEmailLabel: 'بريد الشركة (لاستقبال الطلبات والسير الذاتية)',
         pubAddressLabel: 'عنوان الشركة', pubAddressPh: 'مثال: كمبالا، أوغندا',
-        pubTitleLabel: 'المطلوب (المسمى الوظيفي)', pubTitlePh: 'مثال: محلل أمن سيبراني',
+        pubTitleLabel: 'المطلوب (المسمى الوظيفي)', pubTitlePh: 'مثال: جيولوجي أو محلل أمن سيبراني',
         pubCompanyDetailsLabel: 'تفاصيل الشركة', pubCompanyDetailsPh: 'مجال الشركة، رسالتها، حجم الفريق...',
         pubDescLabel: 'وصف الوظيفة', pubDescPh: 'المسؤوليات، المتطلبات، الأدوات، نظام العمل...',
         pubLinkLabel: 'رابط تقديم خارجي (اختياري)',
@@ -440,11 +452,16 @@
         applicantsZero: 'المتقدمون والسير الذاتية (0)', noApplicantsYet: 'لا يوجد متقدمون بعد. يُرسل إلى:',
         bestCandidatesPrefix: 'أفضل المرشحين (مرتب #1 ← #', inboxLabel: 'البريد:',
         matchScoreLabel: 'نسبة التوافق:', expLabel: 'الخبرة:', expYesPrefix: 'نعم (', expYearsSuffix: ' سنوات)', expNo: 'لا',
+        cvFileLabel: 'رفع السيرة الذاتية (PDF / DOC / DOCX، حد 2MB)', cvAttachedPrefix: 'السيرة المرفقة:', cvNone: 'لم يُرفق ملف سيرة',
+        cvTooLarge: 'يجب أن يكون حجم ملف السيرة 2MB أو أقل.',
         emailCandidate: 'مراسلة المرشح', exportCvPdf: 'تصدير السيرة (PDF)',
-        loading: 'جارٍ التحميل...', noMatch: 'لا توجد نتائج مطابقة.', noSaved: 'لا توجد وظائف محفوظة بعد.',
-        signedIn: 'تم الدخول كـ', alertPrefix: 'تنبيه:', appName: 'الاسم الكامل', appEmail: 'البريد الإلكتروني',
-        appPhone: 'رقم الهاتف', appExpQ: 'هل لديك خبرة؟', yes: 'نعم', no: 'لا', appYears: 'كم سنة؟',
-        submitApp: 'إرسال الطلب', appSaved: 'تم إرسال الطلب وإضافة السيرة الذاتية للقائمة المرتبة.'
+        loading: 'جارٍ التحميل...',
+        noMatch: 'لا توجد نتائج مباشرة لهذا المسمى في المصادر المدمجة — استخدمي NaukriGulf أو LinkedIn أو SEEK أو Google Jobs أدناه.',
+        noSaved: 'لا توجد وظائف محفوظة بعد.', signedIn: 'تم الدخول كـ', alertPrefix: 'تنبيه:',
+        appName: 'الاسم الكامل', appEmail: 'البريد الإلكتروني', appPhone: 'رقم الهاتف', appExpQ: 'هل لديك خبرة؟',
+        yes: 'نعم', no: 'لا', appYears: 'كم سنة؟', submitApp: 'إرسال الطلب',
+        appSaved: 'تم إرسال الطلب وإضافة السيرة الذاتية للقائمة المرتبة.',
+        extNaukriGulf: 'NaukriGulf ↗', extLinkedIn: 'وظائف LinkedIn ↗', extSeek: 'SEEK ↗', extGoogleJobs: 'Google Jobs ↗', extGoogleSearch: 'بحث Google ↗'
       }
     };
 
@@ -455,6 +472,7 @@
       'united states': { label: 'New York, USA — Manhattan', url: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1600&q=80' },
       japan: { label: 'Tokyo, Japan — Cityscape', url: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1600&q=80' },
       uae: { label: 'Dubai, UAE — Burj Khalifa', url: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=80' },
+      'united arab emirates': { label: 'Dubai, UAE — Burj Khalifa', url: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=80' },
       uganda: { label: 'Kampala, Uganda — Skyline', url: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=1600&q=80' },
       germany: { label: 'Berlin, Germany — Brandenburg Gate', url: 'https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=1600&q=80' }
     };
@@ -493,6 +511,23 @@
       }
     }
     function writeJson(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+
+    function readFileAsBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || '');
+          const base64 = result.includes(',') ? result.split(',')[1] : result;
+          resolve({
+            filename: file.name,
+            contentType: file.type || 'application/octet-stream',
+            contentBase64: base64
+          });
+        };
+        reader.onerror = () => reject(reader.error || new Error('File read error'));
+        reader.readAsDataURL(file);
+      });
+    }
 
     function applyLanguage(lang) {
       currentLang = I18N[lang] ? lang : 'en';
@@ -551,7 +586,8 @@
       let score = app.hasExp === 'yes' ? 40 + Math.min(years * 10, 40) : 15;
       if (app.email) score += 10;
       if (app.phone) score += 10;
-      return Math.round(score);
+      if (app.cvFileName) score += 5;
+      return Math.min(100, Math.round(score));
     }
 
     function toggleSaveJob(job) {
@@ -579,6 +615,9 @@
         const expText = app.hasExp === 'yes'
           ? `${escapeHtml(t('expYesPrefix'))}${escapeHtml(app.years || '0')}${escapeHtml(t('expYearsSuffix'))}`
           : escapeHtml(t('expNo'));
+        const cvLine = app.cvFileName
+          ? `${escapeHtml(t('cvAttachedPrefix'))} ${escapeHtml(app.cvFileName)}`
+          : escapeHtml(t('cvNone'));
         const mailto = `mailto:${encodeURIComponent(app.email)}?subject=${encodeURIComponent(`Application for ${job.title} at ${job.company}`)}`;
         return `
           <li class="candidate-item">
@@ -586,7 +625,7 @@
               <strong>${escapeHtml(app.name)}</strong>
               <span class="candidate-score">${escapeHtml(t('matchScoreLabel'))} ${score}/100</span>
             </div>
-            <div class="job-meta">${escapeHtml(app.email)} • ${escapeHtml(app.phone)} • ${escapeHtml(t('expLabel'))} ${expText}</div>
+            <div class="job-meta">${escapeHtml(app.email)} • ${escapeHtml(app.phone)} • ${escapeHtml(t('expLabel'))} ${expText} • ${cvLine}</div>
             <div class="job-actions">
               <a href="${mailto}">${escapeHtml(t('emailCandidate'))}</a>
               <button type="button" class="btn btn-outline btn-sm" data-print-cv="${encodeURIComponent(JSON.stringify({ ...app, role: job.title }))}">${escapeHtml(t('exportCvPdf'))}</button>
@@ -647,6 +686,10 @@
               <div><label style="color:#0f172a;">${escapeHtml(t('appEmail'))}</label><input type="email" name="email" value="${escapeHtml(app.email || readJson(PROFILE_KEY, {}).email || '')}" required /></div>
               <div><label style="color:#0f172a;">${escapeHtml(t('appPhone'))}</label><input type="tel" name="phone" value="${escapeHtml(app.phone || '')}" placeholder="+256..." required /></div>
             </div>
+            <div class="form-group" style="margin-top:10px;">
+              <label style="color:#0f172a;">${escapeHtml(t('cvFileLabel'))}</label>
+              <input type="file" name="cvFile" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+            </div>
             <div class="exp-row">
               <span><strong>${escapeHtml(t('appExpQ'))}</strong></span>
               <label style="color:#0f172a; margin:0; display:inline-flex; gap:4px; align-items:center;"><input type="radio" name="hasExp" value="yes" ${app.hasExp === 'yes' ? 'checked' : ''} required /> ${escapeHtml(t('yes'))}</label>
@@ -654,6 +697,7 @@
               <input type="number" name="years" min="0" max="50" step="0.5" value="${escapeHtml(app.years || '')}" placeholder="${escapeHtml(t('appYears'))}" style="width:140px;" ${app.hasExp === 'yes' ? '' : 'disabled'} />
             </div>
             <button type="submit" class="btn btn-sm">${escapeHtml(t('submitApp'))}</button>
+            <div class="apply-error hidden"></div>
             <div class="apply-status hidden"></div>
           </form>
           ${showApplicants ? renderApplicantsForJob(job) : ''}
@@ -782,28 +826,40 @@
       const qWords = String(query).toLowerCase().split(/\s+/).filter(Boolean);
       const cLower = String(country).trim().toLowerCase();
 
-      const filtered = baseList.filter(job => {
+      const list = baseList.filter(job => {
         if (job.sourceKey === 'published') return true;
         const hay = `${job.title} ${job.company} ${job.country} ${job.description || ''}`.toLowerCase();
         return qWords.length ? qWords.some(w => hay.includes(w)) : true;
       });
 
-      const list = filtered.length ? filtered : baseList;
       list.sort((a, b) => {
         const aMatch = cLower && String(a.country || '').toLowerCase().includes(cLower) ? 1 : 0;
         const bMatch = cLower && String(b.country || '').toLowerCase().includes(cLower) ? 1 : 0;
         return bMatch - aMatch;
       });
 
+      const combinedQuery = `${query} ${country}`.trim();
+      const naukriGulfSlug = encodeURIComponent(query.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'jobs');
+      const naukriGulfUrl = `https://www.naukrigulf.com/${naukriGulfSlug}-jobs`;
+      const linkedInUrl = `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(query)}&location=${encodeURIComponent(country)}`;
+      const seekSlug = encodeURIComponent(query.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'jobs');
+      const seekUrl = `https://www.seek.com.au/${seekSlug}-jobs`;
       const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(searchTerms)}`;
-      const googleJobsUrl = `https://www.google.com/search?q=${encodeURIComponent(searchTerms)}&ibp=htl;jobs`;
+      const googleJobsUrl = `https://www.google.com/search?q=${encodeURIComponent(combinedQuery || searchTerms)}&ibp=htl;jobs`;
+
       document.getElementById('results-heading').textContent = `${t('listingsHeading')} — "${searchTerms}" (${list.length})`;
       document.getElementById('results-list').innerHTML = `
         ${list.length ? list.map(job => renderJobCard(job)).join('') : `<div class="result-item">${escapeHtml(t('noMatch'))}</div>`}
-        <div class="result-item">
-          <a href="${googleJobsUrl}" target="_blank" rel="noopener noreferrer">Google Jobs ↗</a>
-          <span style="margin: 0 8px;">|</span>
-          <a href="${googleUrl}" target="_blank" rel="noopener noreferrer">Google Search ↗</a>
+        <div class="result-item external-links">
+          <a href="${naukriGulfUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('extNaukriGulf'))}</a>
+          <span>|</span>
+          <a href="${linkedInUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('extLinkedIn'))}</a>
+          <span>|</span>
+          <a href="${seekUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('extSeek'))}</a>
+          <span>|</span>
+          <a href="${googleJobsUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('extGoogleJobs'))}</a>
+          <span>|</span>
+          <a href="${googleUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(t('extGoogleSearch'))}</a>
         </div>
       `;
     }
@@ -900,44 +956,71 @@
       }
     });
 
-    document.addEventListener('submit', e => {
+    document.addEventListener('submit', async e => {
       if (!e.target.matches('[data-apply-form]')) return;
       e.preventDefault();
-      const fd = new FormData(e.target);
+      const form = e.target;
+      const errEl = form.querySelector('.apply-error');
+      const statusEl = form.querySelector('.apply-status');
+      errEl.classList.add('hidden');
+      statusEl.classList.add('hidden');
+
+      const fd = new FormData(form);
       const hasExp = String(fd.get('hasExp') || 'no');
+      const fileInput = form.querySelector('input[name="cvFile"]');
+      const file = fileInput?.files?.[0] || null;
+
+      let attachment = null;
+      if (file) {
+        if (file.size > MAX_CV_BYTES) {
+          errEl.textContent = t('cvTooLarge');
+          errEl.classList.remove('hidden');
+          return;
+        }
+        try {
+          attachment = await readFileAsBase64(file);
+        } catch {
+          errEl.textContent = 'Could not read CV file.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+      }
+
       const app = {
         name: String(fd.get('name') || '').trim(),
         email: String(fd.get('email') || '').trim(),
         phone: String(fd.get('phone') || '').trim(),
         hasExp,
-        years: hasExp === 'yes' ? String(fd.get('years') || '').trim() : ''
+        years: hasExp === 'yes' ? String(fd.get('years') || '').trim() : '',
+        cvFileName: attachment ? attachment.filename : ''
       };
-      writeJson(APPLICANT_KEY, app);
-      syncCvSheet(app, e.target.dataset.jobTitle);
+      writeJson(APPLICANT_KEY, { name: app.name, email: app.email, phone: app.phone, hasExp: app.hasExp, years: app.years });
+      syncCvSheet(app, form.dataset.jobTitle);
 
       fetch('https://li-career-intake.licareer2.workers.dev', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          companyEmail: e.target.dataset.companyEmail || '',
-          company: e.target.dataset.company || '',
-          jobTitle: e.target.dataset.jobTitle || '',
-          applicant: app
+          companyEmail: form.dataset.companyEmail || '',
+          company: form.dataset.company || '',
+          jobTitle: form.dataset.jobTitle || '',
+          applicant: { name: app.name, email: app.email, phone: app.phone, hasExp: app.hasExp, years: app.years },
+          attachment
         })
       }).catch(() => {});
 
       const apps = readJson(APPS_KEY, []);
       apps.unshift({
         ...app,
-        jobId: e.target.dataset.jobId,
-        jobTitle: e.target.dataset.jobTitle,
-        company: e.target.dataset.company,
-        companyEmail: e.target.dataset.companyEmail
+        jobId: form.dataset.jobId,
+        jobTitle: form.dataset.jobTitle,
+        company: form.dataset.company,
+        companyEmail: form.dataset.companyEmail
       });
       writeJson(APPS_KEY, apps);
 
-      const statusEl = e.target.querySelector('.apply-status');
-      statusEl.textContent = `${e.target.dataset.jobTitle} — ${t('appSaved')}`;
+      const cvNote = attachment ? ` (${t('cvAttachedPrefix')} ${attachment.filename})` : '';
+      statusEl.textContent = `${form.dataset.jobTitle} — ${t('appSaved')}${cvNote}`;
       statusEl.classList.remove('hidden');
       if (!document.getElementById('publish-view').classList.contains('hidden')) renderPublishedManager();
     });

@@ -422,14 +422,14 @@
 
     function t(k) { return I18N[currentLang]?.[k] ?? I18N.en[k] ?? k; }
     function escapeHtml(v = '') {
-      return String(v).replace(/[&<>"']/g, c => ({
-        '&': '&',
-        '<': '<',
-        '>': '>',
-        '"': '"',
-        "'": '''
-      }[c]));
-    }
+  return String(v).replace(/[&<>"']/g, c => ({
+    '&': '&',
+    '<': '<',
+    '>': '>',
+    '"': '"',
+    "'": '''
+  }[c]));
+}
     function safeUrl(u) {
       try {
         const p = new URL(u);
